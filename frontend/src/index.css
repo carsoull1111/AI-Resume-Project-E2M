@@ -1,0 +1,69 @@
+/* ============================================
+   Global Reset & Light Theme Tokens
+   ============================================ */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  /* Colors */
+  --bg-base: #f5f6fa;
+  --bg-white: #ffffff;
+  --bg-surface: #f0f2f7;
+
+  /* Brand */
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+  --primary-light: #eff6ff;
+  --primary-border: #bfdbfe;
+
+  /* Text */
+  --text-primary: #111827;
+  --text-secondary: #4b5563;
+  --text-muted: #9ca3af;
+
+  /* Border */
+  --border: #e5e7eb;
+  --border-dark: #d1d5db;
+
+  /* Skill colors */
+  --matched-bg: #f0fdf4;
+  --matched-border: #86efac;
+  --matched-text: #166534;
+
+  --missing-bg: #fef2f2;
+  --missing-border: #fca5a5;
+  --missing-text: #991b1b;
+
+  --nice-bg: #fffbeb;
+  --nice-border: #fcd34d;
+  --nice-text: #92400e;
+
+  /* Radius */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+
+  /* Font */
+  --font: 'Inter', sans-serif;
+
+  /* Transition */
+  --t: 0.2s ease;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font);
+  background: var(--bg-base);
+  color: var(--text-primary);
+  min-height: 100vh;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-base); }
+::-webkit-scrollbar-thumb { background: var(--border-dark); border-radius: 3px; }

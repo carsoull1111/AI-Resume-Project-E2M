@@ -1,0 +1,86 @@
+.skill-chips-section {
+  background: var(--bg-white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 20px 24px;
+}
+
+.skill-chips-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.skill-chips-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.skill-legend {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.legend-item {
+  font-size: 11px;
+  font-weight: 500;
+  padding: 3px 9px;
+  border-radius: 100px;
+  border: 1px solid;
+}
+.legend-item.matched { background: var(--matched-bg); border-color: var(--matched-border); color: var(--matched-text); }
+.legend-item.missing { background: var(--missing-bg); border-color: var(--missing-border); color: var(--missing-text); }
+.legend-item.nice    { background: var(--nice-bg);    border-color: var(--nice-border);    color: var(--nice-text); }
+
+/* Groups */
+.chip-groups-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.chip-group-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.chip-group-icon { font-size: 14px; }
+.chip-group-title { font-size: 13px; font-weight: 600; color: var(--text-secondary); flex: 1; }
+.chip-count {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 1px 7px;
+  border-radius: 100px;
+  border: 1px solid;
+}
+.chip-count.matched { background: var(--matched-bg); border-color: var(--matched-border); color: var(--matched-text); }
+.chip-count.missing { background: var(--missing-bg); border-color: var(--missing-border); color: var(--missing-text); }
+.chip-count.nice, .chip-count.nice-missing { background: var(--nice-bg); border-color: var(--nice-border); color: var(--nice-text); }
+
+/* Chips */
+.chips-list { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: 100px;
+  border: 1px solid;
+  transition: var(--t);
+}
+.chip.matched { background: var(--matched-bg); border-color: var(--matched-border); color: var(--matched-text); }
+.chip.missing { background: var(--missing-bg); border-color: var(--missing-border); color: var(--missing-text); }
+.chip.nice, .chip.nice-missing { background: var(--nice-bg); border-color: var(--nice-border); color: var(--nice-text); }
+
+@media (max-width: 600px) {
+  .chip-groups-grid { grid-template-columns: 1fr; }
+  .skill-chips-section { padding: 16px; }
+}

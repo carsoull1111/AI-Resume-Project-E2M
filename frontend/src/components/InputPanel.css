@@ -1,0 +1,149 @@
+.panels-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.panel {
+  background: var(--bg-white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Panel header */
+.panel-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 2px;
+}
+.panel-num {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--primary);
+  background: var(--primary-light);
+  border: 1px solid var(--primary-border);
+  padding: 1px 7px;
+  border-radius: 4px;
+  letter-spacing: 0.5px;
+}
+.panel-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+.panel-hint {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* Tabs */
+.panel-tabs {
+  display: flex;
+  gap: 4px;
+  background: var(--bg-surface);
+  border-radius: var(--radius-sm);
+  padding: 3px;
+}
+.tab-btn {
+  flex: 1;
+  padding: 6px 10px;
+  font-family: var(--font);
+  font-size: 13px;
+  color: var(--text-muted);
+  background: transparent;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: var(--t);
+  font-weight: 500;
+}
+.tab-btn.active {
+  background: var(--bg-white);
+  color: var(--primary);
+  font-weight: 600;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+.tab-btn:hover:not(.active) {
+  color: var(--text-secondary);
+}
+
+/* Textarea */
+.input-label { display: none; }
+
+.input-textarea {
+  width: 100%;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  font-family: var(--font);
+  font-size: 13.5px;
+  line-height: 1.65;
+  padding: 14px;
+  resize: vertical;
+  min-height: 240px;
+  outline: none;
+  transition: var(--t);
+}
+.input-textarea::placeholder { color: var(--text-muted); }
+.input-textarea:focus {
+  border-color: var(--primary);
+  background: var(--bg-white);
+  box-shadow: 0 0 0 3px var(--primary-light);
+}
+
+/* File drop */
+.file-drop {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 240px;
+  border: 2px dashed var(--border-dark);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: var(--t);
+  text-align: center;
+  padding: 28px;
+  background: var(--bg-surface);
+}
+.file-drop:hover, .file-drop.drag-over {
+  border-color: var(--primary);
+  background: var(--primary-light);
+}
+.file-drop.has-file {
+  border-style: solid;
+  border-color: #86efac;
+  background: var(--matched-bg);
+}
+.drop-icon { font-size: 28px; opacity: 0.5; }
+.drop-text { font-size: 13px; color: var(--text-secondary); }
+.drop-link { color: var(--primary); text-decoration: underline; }
+.drop-hint { font-size: 12px; color: var(--text-muted); }
+.file-icon { font-size: 32px; }
+.file-name { font-size: 13px; font-weight: 500; color: var(--text-primary); word-break: break-all; }
+.file-size { font-size: 11px; color: var(--text-muted); }
+.file-remove {
+  font-size: 12px;
+  color: #991b1b;
+  background: var(--missing-bg);
+  border: 1px solid var(--missing-border);
+  border-radius: 5px;
+  padding: 3px 10px;
+  cursor: pointer;
+  transition: var(--t);
+}
+.file-remove:hover { background: #fee2e2; }
+
+/* Char count */
+.char-count { font-size: 12px; color: var(--text-muted); text-align: right; }
+
+@media (max-width: 700px) {
+  .panels-grid { grid-template-columns: 1fr; }
+}
