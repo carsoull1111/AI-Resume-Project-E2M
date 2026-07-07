@@ -7,13 +7,11 @@ import os
 import re
 from pathlib import Path
 
-# ── Load .env manually (no pydantic, pure stdlib + python-dotenv) ─────────────
 try:
     from dotenv import load_dotenv
     env_path = Path(__file__).parent / ".env"
     load_dotenv(dotenv_path=env_path)
 except ImportError:
-    # Fallback: parse .env manually
     env_path = Path(__file__).parent / ".env"
     if env_path.exists():
         for line in env_path.read_text().splitlines():
@@ -63,7 +61,6 @@ MAX_INPUT_CHARS = 8000  # Increased to avoid truncating important resume/JD cont
 
 def preprocess(text: str, label: str) -> str:
     """Clean and truncate text before sending to LLM."""
-    # Collapse excessive whitespace / blank lines
     text = re.sub(r'\n{3,}', '\n\n', text).strip()
     if len(text) > MAX_INPUT_CHARS:
         print(f"[analyzer] {label} truncated from {len(text)} to {MAX_INPUT_CHARS} chars", file=sys.stderr)
